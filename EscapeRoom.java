@@ -84,45 +84,39 @@ public class EscapeRoom
             System.out.println("Invalid command. Type 'help' for a list of valid commands.");
           }
           System.out.println(px);
+          }
+          System.out.println(px);
 
-      }
-
-      else if (input.equals("pickup") || input.equals("p"))
-      {
-        int prizePoints = game.pickupPrize();
-        score += prizePoints;
-        if (prizePoints > 0)
-        {
-          score++;
+          if (command.equals("pickup") || command.equals("p"))
+          {
+            score++;
+          }
+          else if (command.equals("trap") || command.equals("t"))
+          {
+            if (game.isTrap(0, 0))
+            {
+              score += game.springTrap(0, 0);
+            }
+          }
+          else if (command.equals("replay"))
+          {
+            System.out.println("score=" + score);
+            System.out.println("steps=" + game.getSteps());
+            score += game.replay();
+            score = 0;
+            px = 0;
+            py = 0;
+          }
+          else if (command.equals("quit") || command.equals("q"))
+          {
+            play = false;
+          }
         }
       }
-      else if (input.equals("replay"))
-      {
-        System.out.println("score=" + score);
-        System.out.println("steps=" + game.getSteps());
-        score += game.replay();
-        score = 0;
-        px = 0;
-        py = 0;
-      }
-      else if (input.equals("help") || input.equals("?"))
-      {
-        System.out.println("Valid commands: right (r), left (l), up (u), down (d), jump (jr), jumpleft (jl), jumpup (ju), jumpdown (jd), pickup (p), replay, quit (q), help (?)");
-      }
-      else if (input.equals("quit") || input.equals("q"))
-      {
-        play = false;
-      }
 
-      if (play)
-      {
-        score += game.springTrap(0, 0);
-      }
-
-      System.out.println("score=" + score);
-      System.out.println("steps=" + game.getSteps());
-    }
-  score += game.endGame();
+    score += game.endGame();
+    System.out.println("score=" + score);
+    System.out.println("steps=" + game.getSteps());
   }
 }
 
