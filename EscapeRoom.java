@@ -87,6 +87,38 @@ public class EscapeRoom
 
       }
 
+      else if (input.equals("pickup") || input.equals("p"))
+      {
+        int prizePoints = game.pickupPrize();
+        score += prizePoints;
+        if (prizePoints > 0)
+        {
+          score++;
+        }
+      }
+      else if (input.equals("replay"))
+      {
+        System.out.println("score=" + score);
+        System.out.println("steps=" + game.getSteps());
+        score += game.replay();
+        score = 0;
+        px = 0;
+        py = 0;
+      }
+      else if (input.equals("help") || input.equals("?"))
+      {
+        System.out.println("Valid commands: right (r), left (l), up (u), down (d), jump (jr), jumpleft (jl), jumpup (ju), jumpdown (jd), pickup (p), replay, quit (q), help (?)");
+      }
+      else if (input.equals("quit") || input.equals("q"))
+      {
+        play = false;
+      }
+
+      if (play)
+      {
+        score += game.springTrap(0, 0);
+      }
+
       System.out.println("score=" + score);
       System.out.println("steps=" + game.getSteps());
     }
