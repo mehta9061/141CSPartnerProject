@@ -36,9 +36,12 @@ public class EscapeRoom
       GameGUI game = new GameGUI();
       game.createBoard();
 
+      // size of move
       int m = 60; 
+      // individual player moves
       int px = 0;
       int py = 0; 
+      
       int score = 0;
 
       Scanner in = new Scanner(System.in);
@@ -46,44 +49,42 @@ public class EscapeRoom
       "jump", "jr", "jumpleft", "jl", "jumpup", "ju", "jumpdown", "jd",
       "pickup", "p", "quit", "q", "replay", "help", "?", "trap", "t"};
     
+      // set up game
       boolean play = true;
       while (play)
       {
-        if (in.hasNextLine()) {
-          String command = in.nextLine().trim().toLowerCase();
+        if (in.hasNext()) {
+          String command = in.nextLine();
           
           if (command.equals("right") || command.equals("r")) {
-            score += game.movePlayer(m, 0);
-            px++;
+            game.movePlayer(m, 0);
+            px += m;
           } else if (command.equals("left") || command.equals("l")) {
-            score += game.movePlayer(-m, 0);
-            px--;
+            game.movePlayer(-m, 0);
+            px -= m;
           } else if (command.equals("up") || command.equals("u")) {
-            score += game.movePlayer(0, -m);
-            py--;
+            game.movePlayer(0, -m);
+            px -= m;
           } else if (command.equals("down") || command.equals("d")) {
-            score += game.movePlayer(0, m);
-            py++;
-          } else if (command.equals("jump") || command.equals("jr")) {
-            score += game.movePlayer(2 * m, 0);
-            px += 2;
+            game.movePlayer(0, m);
+            py += m;
+          } else if (command.equals("jumpright") || command.equals("jr")) {
+            game.movePlayer(2 * m, 0);
+            px += 2 * m;
           } else if (command.equals("jumpleft") || command.equals("jl")) {
-            score += game.movePlayer(-2 * m, 0);
-            px -= 2;
+            game.movePlayer(-2 * m, 0);
+            px -= 2 * m;
           } else if (command.equals("jumpup") || command.equals("ju")) {
-            score += game.movePlayer(0, -2 * m);
-            py -= 2;
+            game.movePlayer(0, -2 * m);
+            py -= 2 * m;
           } else if (command.equals("jumpdown") || command.equals("jd")) {
-            score += game.movePlayer(0, 2 * m);
-            py += 2;
+            game.movePlayer(0, 2 * m);
           } else if (command.equals("pickup") || command.equals("p")) {
             score += game.pickupPrize();
-            score++;
+            score++; // supplementary score increment from your original logic
           } else if (command.equals("trap") || command.equals("t")) {
             if (game.isTrap(0, 0)) {
               score += game.springTrap(0, 0);
-            } else {
-              score--;
             }
           } else if (command.equals("replay")) {
             System.out.println("score=" + score);
@@ -96,15 +97,13 @@ public class EscapeRoom
             score += game.endGame();
             play = false;
           } else if (command.equals("help") || command.equals("?")) {
-            System.out.println("Valid commands: right, left, up, down, jump, jumpleft, jumpup, jumpdown, pickup, trap, quit, replay, help");
+            System.out.println("Valid commands: right, left, up, down, jump, pickup, trap, quit, replay, help");
           } else {
             System.out.println("Invalid command. Type 'help' for a list of valid commands.");
           }     
         }
+        System.out.println("score=" + score);
+        System.out.println("steps=" + game.getSteps());
       }
-
-      System.out.println("score=" + score);
-      System.out.println("steps=" + game.getSteps());
-      in.close();
-    }
+  }
 }
