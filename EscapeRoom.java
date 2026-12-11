@@ -93,9 +93,7 @@ public class EscapeRoom
             System.out.println("Valid commands: right, left, up, down, jump, pickup, trap, quit, replay, help");
           } else {
             System.out.println("Invalid command. Type 'help' for a list of valid commands.");
-          }
-          
-          System.out.println("Current px position: " + px);
+          }     
         }
       }
     System.out.println("score=" + score);
