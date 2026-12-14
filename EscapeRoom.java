@@ -84,20 +84,20 @@ public class EscapeRoom
           } else if (command.equals(validCommands[23]) || command.equals(validCommands[24])) {
               score += game.springTrap(0, 0);
           } else if (command.equals(validCommands[20])) {
+            System.out.println("score=" + score);//returns score and steps to the user pre replay
             System.out.println("steps=" + game.getSteps());
-            score += game.replay();
+            score += game.replay(); // resets the board and returns "win" for replay
             score = 0;
             px = 0;
             py = 0;
           } else if (command.equals(validCommands[18]) || command.equals(validCommands[19])) {
             score += game.endGame();
-            score ++; // bonus for ending the game
             play = false;
           } else if (command.equals(validCommands[21]) || command.equals(validCommands[22])) {
       System.out.println("right, left, up, down, r, l, u, d, jump, jr, jumpleft, jl, jumpup, ju, jumpdown, jd, pickup, p, quit, q, replay, help, ?, trap, t");
           } else {
             System.out.println("Invalid command. Type 'help' for a list of valid commands.");
-            score -= 1; // penalty for invalid command
+            score --; // penalty for invalid command
           }     
         }
         game.isTrap(-m, 0);
