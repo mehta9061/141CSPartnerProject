@@ -30,8 +30,8 @@ public class EscapeRoom
       // Optional: create a custom image for your player use the file player.png on disk
       // set up the game
       System.out.println("Welcome to EscapeRoom!");
-      System.out.println("Get to the other side of the room, avoiding walls and invisible traps,");
-      System.out.println("pick up all the prizes.\n");
+      System.out.println("Get to the other side of the room, avoiding walls. Your score increases when you spring a trap, ");
+      System.out.println("pick up all the prizes, or reach the right wall. Type help for more information. \n");
       
       GameGUI game = new GameGUI();
       game.createBoard();
